@@ -31,3 +31,61 @@ Data quality checks, logging and error handling will be implemented to improve p
 
 ## Project Status
 This project is currently in the development phase
+
+## Current Implementation — Extraction Layer
+
+The extraction layer retrieves current weather data from the Open-Meteo REST API for five UK cities:
+
+- London
+- Manchester
+- Birmingham
+- Edinburgh
+- Cardiff
+
+### Extracted Data
+
+- Observation timestamp (UTC)
+- Temperature (°C)
+- Relative humidity (%)
+- Wind speed (km/h)
+- Additional source metadata
+
+### Extraction Features
+
+- Reusable Python extraction and storage functions
+- Configurable city coordinates
+- Automated multi-city processing
+- HTTP response validation and request timeouts
+- Timestamp-based JSON file storage
+- Automatic creation of raw data directories
+- UTF-8 encoding
+
+### Running the Extraction
+
+From the repository root, activate the virtual environment and install the required dependencies:
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Execute the extraction script:
+
+```bash
+python src/extract.py
+```
+
+Raw API responses are stored in `data/raw/` using the following naming convention:
+
+```text
+{city}_weather_{observation_timestamp}.json
+```
+
+Generated data files are excluded from version control.
+
+### Current Limitations
+
+- API requests are processed sequentially.
+- A failed extraction stops the current pipeline execution.
+- Repeated observations for the same city and timestamp overwrite the existing raw file.
+- Automated scheduling, structured logging and comprehensive data validation are planned for future development.
